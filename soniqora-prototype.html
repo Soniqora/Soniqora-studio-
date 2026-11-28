@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#090711">
+<title>SONIQORA — Creative Studio</title>
+<style>
+:root{--bg:#090711;--panel:#141020;--panel2:#1b1530;--line:#302449;--text:#f6f2ff;--muted:#aaa0bc;--purple:#9b5cff;--blue:#35baff;--pink:#e35cff;--good:#73e6c1}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#32135a 0,transparent 38%),radial-gradient(ellipse at 0% 40%,#101d43 0,transparent 35%),var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+button,input,textarea,select{font:inherit}button{cursor:pointer;color:inherit}.app{max-width:980px;margin:auto;padding:18px 15px 100px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:7px 0 20px}.brand{display:flex;align-items:center;gap:10px}.logo{width:42px;height:42px;border-radius:14px;background:linear-gradient(135deg,var(--purple),var(--blue));display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 0 25px #8b4dff55}.wordmark{font-weight:900;letter-spacing:2px;font-size:19px}.tag{color:var(--muted);font-size:10px;letter-spacing:2px}.lang{background:#171126;border:1px solid var(--line);border-radius:12px;color:var(--text);padding:9px 10px}
+.hero{border:1px solid #4b2c71;border-radius:23px;padding:23px;background:linear-gradient(120deg,#25133d 0%,#111c38 100%);position:relative;overflow:hidden}.hero:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#8c4dff25;filter:blur(5px);right:-60px;top:-70px}.eyebrow{color:#c5a4ff;font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.08;margin:10px 0}.hero p{color:#d0c6e1;max-width:540px;margin:0 0 17px}.primary{background:linear-gradient(100deg,var(--purple),#536dff 70%,var(--blue));border:0;border-radius:13px;padding:12px 17px;font-weight:800;color:white;box-shadow:0 7px 24px #7546d944}.secondary{background:#211833;border:1px solid var(--line);border-radius:12px;padding:10px 13px}
+.section-head{display:flex;justify-content:space-between;align-items:center;margin:25px 2px 12px}.section-head h2{font-size:17px;margin:0}.muted{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.tile{background:linear-gradient(145deg,#1a1428,#11101b);border:1px solid var(--line);border-radius:17px;padding:15px;text-align:left;min-height:123px;transition:.15s}.tile:active{transform:scale(.98);border-color:var(--blue)}.tile .ico{font-size:24px;margin-bottom:8px}.tile b{display:block;font-size:14px}.tile small{color:var(--muted);display:block;margin-top:4px;font-size:11px}.pill{display:inline-block;border:1px solid #60408b;background:#291b40;color:#d6baff;border-radius:99px;padding:3px 8px;font-size:10px;margin-top:9px}
+.panel{background:#13101d;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:13px}.panel h3{margin:0 0 5px;font-size:16px}.field{width:100%;background:#0c0a13;border:1px solid #3a2d50;color:var(--text);border-radius:12px;padding:12px;margin-top:9px;outline:none}.field:focus{border-color:var(--blue)}textarea.field{min-height:95px;resize:vertical}.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.notice{background:#17152a;border:1px dashed #59447a;color:#c9bddb;border-radius:12px;padding:11px;font-size:12px;margin-top:12px}
+.project{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #282136}.project:last-child{border:0}.project strong{font-size:13px}.project span{display:block;color:var(--muted);font-size:11px}
+.workspace{display:none}.workspace.active{display:block}.home.hidden{display:none}.back{color:#c7a5ff;background:none;border:0;padding:0;margin:5px 0 13px}.meter{height:7px;background:#292139;border-radius:99px;overflow:hidden;margin-top:10px}.meter i{display:block;height:100%;width:12%;background:linear-gradient(90deg,var(--purple),var(--blue))}
+footer{position:fixed;bottom:0;left:0;right:0;background:#0b0912ed;border-top:1px solid #302449;padding:9px max(12px,env(safe-area-inset-left)) calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);display:flex;justify-content:center;z-index:5}.nav{width:min(980px,100%);display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:5px 2px;border-radius:10px}.nav button span{display:block;font-size:18px;margin-bottom:2px}.nav button.active{color:#d7baff;background:#211833}
+.toast{position:fixed;left:50%;bottom:85px;transform:translateX(-50%);background:#27203a;border:1px solid #7653a8;padding:10px 15px;border-radius:12px;display:none;z-index:9;font-size:12px;max-width:90%;text-align:center}
+@media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.app{padding-top:25px}.hero{padding:32px}.tile{min-height:145px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><div class="brand"><div class="logo">S</div><div><div class="wordmark">SONIQORA</div><div class="tag">YOUR CREATIVE UNIVERSE</div></div></div><select class="lang" id="lang" aria-label="Language"><option value="en">EN</option><option value="xh">isiXhosa</option><option value="zu">isiZulu</option></select></header>
+<main id="home" class="home">
+<section class="hero"><div class="eyebrow" id="eyebrow">CREATE WITHOUT LIMITS</div><h1 id="heroTitle">Your ideas.<br>One creative studio.</h1><p id="heroText">Make music, shape your sound, build videos and bring your imagination to life — all in one place.</p><button class="primary" onclick="openLab('music')">＋ Start creating</button></section>
+<div class="section-head"><h2 id="departments">Your creative departments</h2><span class="muted">6 studios</span></div>
+<div class="grid">
+<button class="tile" onclick="openLab('music')"><div class="ico">🎵</div><b>Music Lab</b><small>Lyrics, song ideas, beats and arrangements</small><span class="pill">OPEN STUDIO</span></button>
+<button class="tile" onclick="openLab('voice')"><div class="ico">🎙️</div><b>Voice Lab</b><small>Record, refine and prepare your vocals</small><span class="pill">OPEN STUDIO</span></button>
+<button class="tile" onclick="openLab('video')"><div class="ico">🎬</div><b>Video Lab</b><small>Plan scenes, animate photos and tell stories</small><span class="pill">OPEN STUDIO</span></button>
+<button class="tile" onclick="openLab('edit')"><div class="ico">✂️</div><b>Editing Lab</b><small>Captions, cuts, timing and finishing</small><span class="pill">OPEN STUDIO</span></button>
+<button class="tile" onclick="openLab('design')"><div class="ico">🎨</div><b>Design Lab</b><small>Cover art, posters and thumbnails</small><span class="pill">OPEN STUDIO</span></button>
+<button class="tile" onclick="openLab('creator')"><div class="ico">🚀</div><b>Creator Lab</b><small>Prepare content for your audience</small><span class="pill">OPEN STUDIO</span></button>
+</div>
+<div class="section-head"><h2>My projects</h2><button class="secondary" onclick="newProject()">＋ New</button></div>
+<section class="panel" id="projects"><div class="muted">No projects yet. Start your first creation.</div></section>
+<div class="notice">Prototype preview: this is the first working interface. AI generation, cloud accounts and publishing integrations will be connected in later development stages. No paid services are connected.</div>
+</main>
+<section id="workspace" class="workspace">
+<button class="back" onclick="goHome()">← Back to studio</button>
+<div class="panel">
+<div class="eyebrow" id="labEyebrow">SONIQORA STUDIO</div><h2 id="labTitle">Music Lab</h2><p class="muted" id="labDesc">Shape your next track.</p>
+<label class="muted" for="projectName">Project name</label><input id="projectName" class="field" placeholder="e.g. Built From Nothing">
+<label class="muted" for="idea">Tell us what you want to create</label><textarea id="idea" class="field" placeholder="Describe your idea, mood, genre, language or visual concept..."></textarea>
+<div id="extra"></div>
+<div class="actions"><button class="primary" onclick="saveProject()">Save project</button><button class="secondary" onclick="demoAction()">Preview workflow</button></div>
+<div class="notice" id="labNotice">This workspace is a prototype. Generation will become available when we connect an AI provider.</div>
+</div>
+</section>
+</div>
+<footer><nav class="nav"><button class="active" onclick="goHome()" id="navHome"><span>⌂</span>Home</button><button onclick="openLab('music')"><span>♫</span>Create</button><button onclick="showProjects()"><span>▤</span>Projects</button><button onclick="showInfo()"><span>✧</span>About</button></nav></footer>
+<div class="toast" id="toast"></div>
+<script>
+const labels={music:['Music Lab','Turn a thought into a song plan.'],voice:['Voice Lab','Prepare a clean vocal recording.'],video:['Video Lab','Plan a music video or a visual story.'],edit:['Editing Lab','Organise your footage and finishing steps.'],design:['Design Lab','Plan artwork for your next release.'],creator:['Creator Lab','Prepare your work for sharing.']};
+let current='music';let projects=JSON.parse(localStorage.getItem('soniqora_projects')||'[]');
+function openLab(id){current=id;document.getElementById('home').classList.add('hidden');document.getElementById('workspace').classList.add('active');document.getElementById('labTitle').textContent=labels[id][0];document.getElementById('labDesc').textContent=labels[id][1];document.getElementById('projectName').value='';document.getElementById('idea').value='';document.getElementById('extra').innerHTML=extraFor(id);document.getElementById('labNotice').textContent='Prototype mode: your project can be saved on this device. AI generation is not connected yet.';window.scrollTo(0,0)}
+function extraFor(id){if(id==='music')return '<label class="muted">Genre</label><select class="field"><option>Hip-hop / Trap</option><option>Amapiano</option><option>Afrobeats</option><option>Gospel</option><option>R&B</option><option>Other</option></select><label class="muted">Language</label><select class="field"><option>English + isiXhosa + isiZulu</option><option>English</option><option>isiXhosa</option><option>isiZulu</option></select>';if(id==='video')return '<label class="muted">Video format</label><select class="field"><option>Music video</option><option>Short social video</option><option>Story / cinematic film</option></select><label class="muted">Target length</label><select class="field"><option>15–30 seconds</option><option>1 minute</option><option>3 minutes</option><option>Up to 5 minutes (planned)</option></select>';if(id==='voice')return '<label class="muted">Recording goal</label><select class="field"><option>Lead vocal</option><option>Rap vocal</option><option>Singing vocal</option><option>Voice-over</option></select>';if(id==='edit')return '<label class="muted">Editing task</label><select class="field"><option>Music video edit</option><option>Captions / subtitles</option><option>Social media cut</option><option>Audio and video sync</option></select>';if(id==='design')return '<label class="muted">Artwork type</label><select class="field"><option>Single cover</option><option>Album cover</option><option>Poster</option><option>Video thumbnail</option></select>';return '<label class="muted">Publishing destination</label><select class="field"><option>YouTube</option><option>Facebook</option><option>TikTok</option><option>Instagram</option><option>Multiple platforms</option></select>'}
+function saveProject(){let name=document.getElementById('projectName').value.trim()||labels[current][0]+' project';let idea=document.getElementById('idea').value.trim();projects.unshift({name,idea,lab:labels[current][0],date:new Date().toLocaleDateString()});localStorage.setItem('soniqora_projects',JSON.stringify(projects));renderProjects();toast('Project saved on this device.');}
+function renderProjects(){let el=document.getElementById('projects');if(!projects.length){el.innerHTML='<div class="muted">No projects yet. Start your first creation.</div>';return}el.innerHTML=projects.map(p=>'<div class="project"><div><strong>'+escapeHtml(p.name)+'</strong><span>'+escapeHtml(p.lab)+' · '+escapeHtml(p.date)+'</span></div><span>✓ Saved</span></div>').join('')}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function goHome(){document.getElementById('workspace').classList.remove('active');document.getElementById('home').classList.remove('hidden');window.scrollTo(0,0)}
+function newProject(){openLab('music')}
+function showProjects(){goHome();document.getElementById('projects').scrollIntoView({behavior:'smooth',block:'center'});toast('Your saved projects are below the studios.')}
+function showInfo(){toast('SONIQORA is your all-in-one creative studio. Prototype build 0.1.')}
+function demoAction(){toast('Workflow preview: next we connect real AI tools. No generation or charge has happened.')}
+function toast(s){let t=document.getElementById('toast');t.textContent=s;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',2800)}
+const translations={xh:{eyebrow:'YILA NGAPHANDLE KWEMIDA',heroTitle:'Iingcinga zakho.\\nIsitudiyo esinye.',heroText:'Yenza umculo, lungisa isandi sakho, wakhe iividiyo uze ubonakalise iingcinga zakho.',departments:'Amasebe akho okudala'},zu:{eyebrow:'DALA NGAPHANDLE KWEMIKHAWULO',heroTitle:'Imibono yakho.\\nIsitudiyo esisodwa.',heroText:'Dala umculo, lungisa umsindo wakho, wakhe amavidiyo uveze imibono yakho.',departments:'Izindawo zakho zokudala'}};
+document.getElementById('lang').addEventListener('change',e=>{let t=translations[e.target.value];if(!t){document.getElementById('eyebrow').textContent='CREATE WITHOUT LIMITS';document.getElementById('heroTitle').innerHTML='Your ideas.<br>One creative studio.';document.getElementById('heroText').textContent='Make music, shape your sound, build videos and bring your imagination to life — all in one place.';document.getElementById('departments').textContent='Your creative departments';return}document.getElementById('eyebrow').textContent=t.eyebrow;document.getElementById('heroTitle').textContent=t.heroTitle.replace('\\n',' ');document.getElementById('heroText').textContent=t.heroText;document.getElementById('departments').textContent=t.departments});
+renderProjects();
+</script>
+</body></html>
